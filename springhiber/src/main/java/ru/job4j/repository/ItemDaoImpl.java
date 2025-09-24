@@ -19,7 +19,7 @@ public class ItemDaoImpl implements ItemDao {
 
     @Override
     public List<Item> getAll() {
-        return sessionFactory.getCurrentSession().createQuery("from Item", Item.class).list();
+        return sessionFactory.getCurrentSession().createQuery("FROM Item", Item.class).list();
     }
 
     @Override

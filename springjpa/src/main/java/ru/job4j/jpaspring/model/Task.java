@@ -9,10 +9,7 @@ import static javax.persistence.GenerationType.IDENTITY;
 
 @Entity
 public class Task {
-    public Task(Long id, String description) {
-        this.id = id;
-        this.description = description;
-    }
+
     @Id
     @GeneratedValue(strategy = IDENTITY)
     private Long id;
@@ -21,11 +18,21 @@ public class Task {
     public Task() {
     }
 
+    public Task(Long id, String description) {
+        this.id = id;
+        this.description = description;
+    }
+
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Task task)) return false;
-        return Objects.equals(id, task.id) && Objects.equals(description, task.description);
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Task task)) {
+            return false;
+        }
+        return Objects.equals(id, task.id)
+               && Objects.equals(description, task.description);
     }
 
     @Override

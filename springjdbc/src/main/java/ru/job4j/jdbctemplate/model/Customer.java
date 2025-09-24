@@ -62,9 +62,17 @@ public class Customer {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Customer customer)) return false;
-        return id == customer.id && Objects.equals(fio, customer.fio) && Objects.equals(phone, customer.phone) && Objects.equals(address, customer.address) && Objects.equals(created, customer.created);
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Customer customer)) {
+            return false;
+        }
+        return id == customer.id
+               && Objects.equals(fio, customer.fio)
+               && Objects.equals(phone, customer.phone)
+               && Objects.equals(address, customer.address)
+               && Objects.equals(created, customer.created);
     }
 
     @Override
